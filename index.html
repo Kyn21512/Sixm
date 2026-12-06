@@ -112,7 +112,7 @@ const grid=document.getElementById('serverGrid'),search=document.getElementById(
 function esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 const SUPABASE_URL='https://hcahfuszxvtuqosjqar.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_KXm6AZZYH5P95wtilymWJQ_QrfDfON2';
-const communityClient=SUPABASE_URL.startsWith('https://')&&!SUPABASE_PUBLISHABLE_KEY.startsWith('YOUR_')?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
+const communityClient=SUPABASE_URL.startsWith('https://')&&!SUPABASE_PUBLISHABLE_KEY.startsWith('YOUR_')&&window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
 let publicReviews=[];
 async function loadCommunityServers(){if(!communityClient)return [];const {data,error}=await communityClient.from('community_servers').select('id,name,address,gamemode,language,website,discord,verified').eq('status','approved');if(error){console.warn('Community server list:',error.message);return [];}return (data||[]).map(s=>({...s,community:true}));}
 function modeOf(s){const cats=(s.categories||[]).join(' ').toLowerCase(),gm=(s.gamemode||'').toLowerCase();if(cats.includes('deathmatch')||cats.includes('dm')||gm.includes('deathmatch')||gm.includes('freeroam')===false&&gm.includes('team death'))return 'dm';if(cats.includes('freeroam')||cats.includes('stunt')||gm.includes('freeroam')||gm.includes('stunt'))return 'freeroam';if(cats.includes('roleplay')||gm.includes('roleplay')||gm.includes('rp'))return 'roleplay';return 'other';}
@@ -159,9 +159,48 @@ function renderServers(){
   card.append(actions);grid.append(card);
  });
 }
-async function loadServers(){apiStatus.textContent='MEMUAT DATA…';grid.innerHTML='<div class="empty">Mengambil daftar server SA-MP / open.mp…</div>';try{const size=200,first=await fetch(API+'/servers?includeEmpty=true&page=0&size='+size,{headers:{Accept:'application/json'},cache:'no-store'});if(!first.ok)throw new Error('HTTP '+first.status);const firstData=await first.json();let collected=Array.isArray(firstData.servers)?firstData.servers:(Array.isArray(firstData)?firstData:[]);const total=Number(firstData.total)||collected.length,pages=Math.ceil(total/size);for(let page=1;page<pages;page++){const response=await fetch(API+'/servers?includeEmpty=true&page='+page+'&size='+size,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)break;const data=await response.json();const batch=Array.isArray(data.servers)?data.servers:(Array.isArray(data)?data:[]);if(!batch.length)break;collected=collected.concat(batch);}const community=await loadCommunityServers();const known=new Set(collected.map(s=>String(s.address||'').toLowerCase()));community.forEach(s=>{if(!known.has(String(s.address||'').toLowerCase()))collected.push(s);});servers=collected;await loadPublicReviews();apiStatus.textContent='API TERHUBUNG · '+servers.length+' SERVER';apiStatus.style.color='var(--green)';renderServers();}catch(err){console.error('Gagal memuat server:',err);apiStatus.textContent='API TIDAK TERSEDIA';apiStatus.style.color='#ff8585';const community=await loadCommunityServers().catch(()=>[]);servers=community;renderServers();if(!servers.length)grid.innerHTML='<div class="empty">Daftar server belum dapat dimuat dari API. Tekan PERBARUI DATA untuk mencoba lagi.</div>';document.getElementById('serverCount').textContent=String(servers.length);}}
+async function fetchJson(url,timeoutMs=20000){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('HTTP '+response.status);return await response.json();}
+ finally{clearTimeout(timer);}
+}
+async function loadGlobalStats(){
+ try{const stats=await fetchJson(API+'/stats',12000);const values={globalServerCount:stats.serversOnline??stats.servers??'—',globalPlayerCount:stats.players??'—',globalNetworkCount:stats.serversWithPlayers??'—'};
+ Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=Number.isFinite(Number(value))?Number(value).toLocaleString('id-ID'):value;});
+ const updated=document.getElementById('statsUpdated');if(updated)updated.textContent='Data API · '+new Date(stats.time||Date.now()).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+ }catch(error){console.warn('Statistik global tidak tersedia:',error.message);}
+}
+async function loadServers(){
+ if(loadServers.busy)return;loadServers.busy=true;
+ apiStatus.textContent='MENGAMBIL DATA…';apiStatus.style.color='var(--gold2)';
+ grid.innerHTML='<div class="empty"><span class="loader"></span><br>Menelusuri direktori server SA-MP dan open.mp…</div>';
+ try{
+  const size=200,first=await fetchJson(API+'/servers?includeEmpty=true&page=0&size='+size);
+  let collected=Array.isArray(first.servers)?first.servers:(Array.isArray(first)?first:[]);
+  const total=Number(first.total)||collected.length,pages=Math.ceil(total/size);
+  for(let page=1;page<pages;page++){
+   const data=await fetchJson(API+'/servers?includeEmpty=true&page='+page+'&size='+size);
+   const batch=Array.isArray(data.servers)?data.servers:(Array.isArray(data)?data:[]);
+   if(!batch.length)break;collected=collected.concat(batch);
+  }
+  const community=await loadCommunityServers().catch(()=>[]);
+  const known=new Set(collected.map(x=>String(x.address||'').toLowerCase()));
+  community.forEach(item=>{if(!known.has(String(item.address||'').toLowerCase()))collected.push(item);});
+  servers=collected.filter(item=>item&&item.address);
+  await loadPublicReviews();
+  apiStatus.textContent='TERHUBUNG · '+servers.length.toLocaleString('id-ID')+' SERVER TERINDEKS';
+  apiStatus.style.color='var(--green)';
+  renderServers();
+ }catch(error){
+  console.error('Direktori server gagal dimuat:',error);
+  const community=await loadCommunityServers().catch(()=>[]);
+  if(community.length){servers=community;await loadPublicReviews();renderServers();apiStatus.textContent='DATA KOMUNITAS · '+servers.length+' SERVER';apiStatus.style.color='var(--gold2)';}
+  else{servers=[];renderServers();apiStatus.textContent='KONEKSI API TERGANGGU';apiStatus.style.color='#ff8585';grid.innerHTML='<div class="empty"><strong>Belum dapat terhubung ke direktori server.</strong><br>Periksa koneksi internet, lalu tekan tombol Muat Ulang. Data tidak kami isi dengan server palsu.</div>';document.getElementById('serverCount').textContent='0';}
+ }finally{loadServers.busy=false;}
+}
+loadGlobalStats();
 async function copyServer(ip){try{await navigator.clipboard.writeText(ip);alert('Alamat server disalin: '+ip);}catch(e){alert('Salin alamat ini: '+ip);}}
 grid.addEventListener('click',async e=>{const copyBtn=e.target.closest('[data-copy]');if(copyBtn){copyServer(copyBtn.getAttribute('data-copy'));return;}const reviewBtn=e.target.closest('[data-review-address]');if(reviewBtn){if(!communityClient){alert('Fitur ulasan belum aktif. Admin perlu menghubungkan Supabase terlebih dahulu.');return;}const rating=Number(prompt('Beri rating 1 sampai 5 bintang untuk '+reviewBtn.dataset.reviewName));if(!Number.isInteger(rating)||rating<1||rating>5){alert('Rating harus angka 1 sampai 5.');return;}const comment=prompt('Tulis ulasan singkat (minimal 3 karakter):');if(!comment||comment.trim().length<3){alert('Ulasan minimal 3 karakter.');return;}const {error}=await communityClient.from('server_reviews').insert({server_name:reviewBtn.dataset.reviewName,server_address:reviewBtn.dataset.reviewAddress,rating,comment:comment.trim().slice(0,1000),status:'pending'});if(error){alert('Ulasan gagal dikirim: '+error.message);return;}alert('Ulasan dikirim dan menunggu moderasi admin.');return;}const reportBtn=e.target.closest('[data-report-name]');if(!reportBtn)return;if(!communityClient){alert('Fitur laporan belum aktif. Admin perlu menghubungkan Supabase terlebih dahulu.');return;}const reason=prompt('Alasan laporan?\\nContoh: IP salah, server offline, informasi tidak sesuai.');if(!reason||reason.trim().length<3){if(reason!==null)alert('Alasan minimal 3 karakter.');return;}const details=prompt('Detail tambahan (opsional):')||'';const {error}=await communityClient.from('server_reports').insert({server_id:reportBtn.dataset.reportServer||null,reason:reason.trim().slice(0,120),details:('Server: '+reportBtn.dataset.reportName+' | Alamat: '+reportBtn.dataset.reportAddress+'\\n'+details).slice(0,1500),status:'open'});if(error){alert('Laporan gagal dikirim: '+error.message);return;}alert('Terima kasih. Laporan berhasil dikirim ke admin.');});
 document.getElementById('submitServerForm').addEventListener('submit',async e=>{e.preventDefault();const status=document.getElementById('submitServerStatus');if(!communityClient){status.textContent='Pengajuan belum aktif. Admin perlu mengisi konfigurasi Supabase terlebih dahulu.';return;}const f=new FormData(e.currentTarget),name=String(f.get('name')||'').trim(),address=String(f.get('address')||'').trim(),website=String(f.get('website')||'').trim(),discord=String(f.get('discord')||'').trim();const validAddress=/^[a-zA-Z0-9.-]+(?::[0-9]{1,5})$/.test(address);if(!validAddress){status.textContent='Format alamat harus berupa hostname/IP:port, contoh play.server.id:7777.';return;}const validUrl=v=>{if(!v)return true;try{const u=new URL(v);return u.protocol==='http:'||u.protocol==='https:'}catch{return false}};if(!validUrl(website)||!validUrl(discord)){status.textContent='Website dan Discord harus berupa tautan http:// atau https:// yang valid.';return;}status.textContent='Mengirim pengajuan…';const {error}=await communityClient.from('community_servers').insert({name,address,gamemode:String(f.get('gamemode')||''),language:'Indonesian',website,discord,status:'pending',verified:false});if(error){status.textContent='Gagal mengirim: '+error.message;return;}e.currentTarget.reset();status.textContent='Pengajuan berhasil dikirim dan menunggu persetujuan admin.';});
-search.addEventListener('input',renderServers);filter.addEventListener('change',renderServers);document.getElementById('refreshServers').addEventListener('click',loadServers);loadServers();setInterval(loadServers,60000);</script>
+search.addEventListener('input',renderServers);filter.addEventListener('change',renderServers);document.getElementById('refreshServers').addEventListener('click',loadServers);loadServers();setInterval(()=>{loadServers();loadGlobalStats();},300000);</script>
 </body></html>
