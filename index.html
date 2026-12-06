@@ -169,6 +169,16 @@ footer{background:#070b11;border-color:#273447}
 <label class="wide">Link Discord (opsional)<input name="discord" type="url" placeholder="https://discord.gg/..."></label>
 <div class="wide"><button class="btn" type="submit">KIRIM PENGAJUAN SERVER ↗</button><div class="form-status" id="submitServerStatus" role="status"></div></div>
 </form></div></section>
+<section id="ucp"><div class="wrap"><div class="submit-box"><div><div class="kicker">AKUN SERVER • PENDAFTARAN PEMAIN</div><h2>AJUKAN AKUN UCP.</h2><p>Pilih server dan kirim permohonan akun. Pengajuan akan ditinjau admin direktori; akun game belum otomatis dibuat.</p></div><span class="tag">UCP REQUEST</span></div>
+<form class="panel community-form" id="ucpForm">
+<label>Pilih server *<select name="server" id="ucpServer" required><option value="">Memuat daftar server…</option></select></label>
+<label>Nama akun / username *<input name="account_name" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_]+" placeholder="Contoh: Faisal_123"></label>
+<label>Email aktif *<input name="email" type="email" required maxlength="254" placeholder="email@example.com"></label>
+<label>Nama karakter *<input name="character_name" required minlength="3" maxlength="48" placeholder="Nama_Depan Nama_Belakang"></label>
+<label>Jenis kelamin karakter *<select name="character_gender" required><option value="">Pilih jenis kelamin</option><option value="Pria">Pria</option><option value="Wanita">Wanita</option></select></label>
+<label class="wide">Cerita latar / alasan bergabung *<textarea name="background" required minlength="10" maxlength="1000" rows="4" placeholder="Ceritakan karakter atau alasan ingin bergabung (10–1000 karakter)"></textarea></label>
+<div class="wide"><button class="btn" type="submit">KIRIM PENGAJUAN UCP ↗</button><div class="form-status" id="ucpStatus" role="status"></div></div>
+</form><div class="notice">Jangan masukkan password akun game atau password email. Formulir ini hanya mengirim permohonan; pembuatan akun dalam game memerlukan integrasi dan persetujuan pengelola server masing-masing.</div></div></section>
 <section id="laporkan" style="background:#0e131b"><div class="wrap"><div class="section-head"><div class="kicker">JAGA DIREKTORI TETAP AKURAT</div><h2>TEMUKAN DATA YANG SALAH?</h2><p>Gunakan tombol LAPORKAN pada kartu server. Laporan akan masuk ke dashboard admin untuk ditinjau.</p></div><div class="notice">Laporkan server yang sudah tidak aktif, alamat IP keliru, informasi menyesatkan, atau konten yang tidak sesuai. Jangan kirim data pribadi atau kata sandi.</div></div></section>
 <section id="panduan" style="background:#0e131b"><div class="wrap"><div class="section-head"><div class="kicker">QUICK START</div><h2>CARA BERGABUNG KE SERVER.</h2><p>Ikuti langkah dasar ini untuk mulai bermain multiplayer.</p></div><div class="rules">
 <div class="rule"><b>01</b><span>Pastikan kamu memiliki GTA San Andreas yang kompatibel dengan client multiplayer.</span></div>
@@ -190,6 +200,12 @@ const communityClient=SUPABASE_URL.startsWith('https://')&&!SUPABASE_PUBLISHABLE
 let publicReviews=[];
 async function loadCommunityServers(){if(!communityClient)return [];const {data,error}=await communityClient.from('community_servers').select('id,name,address,gamemode,language,website,discord,verified').eq('status','approved');if(error){console.warn('Community server list:',error.message);return [];}return (data||[]).map(s=>({...s,community:true}));}
 function modeOf(s){const cats=(s.categories||[]).join(' ').toLowerCase(),gm=(s.gamemode||'').toLowerCase();if(cats.includes('deathmatch')||cats.includes('dm')||gm.includes('deathmatch')||gm.includes('freeroam')===false&&gm.includes('team death'))return 'dm';if(cats.includes('freeroam')||cats.includes('stunt')||gm.includes('freeroam')||gm.includes('stunt'))return 'freeroam';if(cats.includes('roleplay')||gm.includes('roleplay')||gm.includes('rp'))return 'roleplay';return 'other';}
+function populateUcpServers(){
+ const select=document.getElementById('ucpServer');if(!select)return;
+ const choices=servers.filter(s=>s&&s.name&&s.address);
+ select.innerHTML='<option value="">Pilih server tujuan</option>'+choices.map(s=>'<option value="'+esc(JSON.stringify({name:s.name,address:s.address}))+'">'+esc(s.name)+' — '+esc(s.address)+'</option>').join('');
+ if(!choices.length)select.innerHTML='<option value="">Belum ada server terdeteksi</option>';
+}
 async function loadPublicReviews(){if(!communityClient){publicReviews=[];return;}const {data,error}=await communityClient.from('server_reviews').select('server_address,rating').eq('status','approved');if(error){console.warn('Reviews:',error.message);publicReviews=[];return;}publicReviews=data||[];}
 function reviewSummary(address){const rows=publicReviews.filter(r=>String(r.server_address).toLowerCase()===String(address).toLowerCase());if(!rows.length)return 'Belum ada ulasan';const avg=rows.reduce((n,r)=>n+Number(r.rating),0)/rows.length;return '★ '+avg.toFixed(1)+' / 5 · '+rows.length+' ulasan';}
 function renderServers(){
@@ -273,6 +289,7 @@ async function loadServers(){
   apiStatus.textContent='TERHUBUNG · '+servers.length.toLocaleString('id-ID')+' SERVER TERINDEKS';
   apiStatus.style.color='var(--green)';
   renderServers();
+  populateUcpServers();
  }catch(error){
   console.error('Direktori server gagal dimuat:',error);
   const community=await loadCommunityServers().catch(()=>[]);
@@ -283,5 +300,15 @@ async function loadServers(){
 async function copyServer(ip){try{await navigator.clipboard.writeText(ip);alert('Alamat server disalin: '+ip);}catch(e){alert('Salin alamat ini: '+ip);}}
 grid.addEventListener('click',async e=>{const copyBtn=e.target.closest('[data-copy]');if(copyBtn){copyServer(copyBtn.getAttribute('data-copy'));return;}const reviewBtn=e.target.closest('[data-review-address]');if(reviewBtn){if(!communityClient){alert('Fitur ulasan belum aktif. Admin perlu menghubungkan Supabase terlebih dahulu.');return;}const rating=Number(prompt('Beri rating 1 sampai 5 bintang untuk '+reviewBtn.dataset.reviewName));if(!Number.isInteger(rating)||rating<1||rating>5){alert('Rating harus angka 1 sampai 5.');return;}const comment=prompt('Tulis ulasan singkat (minimal 3 karakter):');if(!comment||comment.trim().length<3){alert('Ulasan minimal 3 karakter.');return;}const {error}=await communityClient.from('server_reviews').insert({server_name:reviewBtn.dataset.reviewName,server_address:reviewBtn.dataset.reviewAddress,rating,comment:comment.trim().slice(0,1000),status:'pending'});if(error){alert('Ulasan gagal dikirim: '+error.message);return;}alert('Ulasan dikirim dan menunggu moderasi admin.');return;}const reportBtn=e.target.closest('[data-report-name]');if(!reportBtn)return;if(!communityClient){alert('Fitur laporan belum aktif. Admin perlu menghubungkan Supabase terlebih dahulu.');return;}const reason=prompt('Alasan laporan?\\nContoh: IP salah, server offline, informasi tidak sesuai.');if(!reason||reason.trim().length<3){if(reason!==null)alert('Alasan minimal 3 karakter.');return;}const details=prompt('Detail tambahan (opsional):')||'';const {error}=await communityClient.from('server_reports').insert({server_id:reportBtn.dataset.reportServer||null,reason:reason.trim().slice(0,120),details:('Server: '+reportBtn.dataset.reportName+' | Alamat: '+reportBtn.dataset.reportAddress+'\\n'+details).slice(0,1500),status:'open'});if(error){alert('Laporan gagal dikirim: '+error.message);return;}alert('Terima kasih. Laporan berhasil dikirim ke admin.');});
 document.getElementById('submitServerForm').addEventListener('submit',async e=>{e.preventDefault();const status=document.getElementById('submitServerStatus');if(!communityClient){status.textContent='Pengajuan belum aktif. Admin perlu mengisi konfigurasi Supabase terlebih dahulu.';return;}const f=new FormData(e.currentTarget),name=String(f.get('name')||'').trim(),address=String(f.get('address')||'').trim(),website=String(f.get('website')||'').trim(),discord=String(f.get('discord')||'').trim();const validAddress=/^[a-zA-Z0-9.-]+(?::[0-9]{1,5})$/.test(address);if(!validAddress){status.textContent='Format alamat harus berupa hostname/IP:port, contoh play.server.id:7777.';return;}const validUrl=v=>{if(!v)return true;try{const u=new URL(v);return u.protocol==='http:'||u.protocol==='https:'}catch{return false}};if(!validUrl(website)||!validUrl(discord)){status.textContent='Website dan Discord harus berupa tautan http:// atau https:// yang valid.';return;}status.textContent='Mengirim pengajuan…';const {error}=await communityClient.from('community_servers').insert({name,address,gamemode:String(f.get('gamemode')||''),language:'Indonesian',website,discord,status:'pending',verified:false});if(error){status.textContent='Gagal mengirim: '+error.message;return;}e.currentTarget.reset();status.textContent='Pengajuan berhasil dikirim dan menunggu persetujuan admin.';});
+document.getElementById('ucpForm').addEventListener('submit',async e=>{
+ e.preventDefault();const status=document.getElementById('ucpStatus');status.textContent='';
+ if(!communityClient){status.textContent='Layanan database belum terhubung. Silakan coba lagi nanti.';return;}
+ const f=new FormData(e.currentTarget);let server;try{server=JSON.parse(f.get('server')||'');}catch{status.textContent='Pilih server tujuan yang valid.';return;}
+ if(!server?.name||!server?.address){status.textContent='Pilih server tujuan terlebih dahulu.';return;}
+ const payload={server_name:String(server.name).slice(0,100),server_address:String(server.address).slice(0,120),account_name:String(f.get('account_name')).trim(),email:String(f.get('email')).trim(),character_name:String(f.get('character_name')).trim(),character_gender:String(f.get('character_gender')),background:String(f.get('background')).trim(),status:'pending'};
+ const {error}=await communityClient.from('ucp_applications').insert(payload);
+ if(error){console.error('UCP submission:',error);status.textContent='Gagal mengirim pengajuan. '+(error.code==='42P01'?'Database UCP belum disiapkan admin.':error.message);return;}
+ e.currentTarget.reset();status.textContent='Pengajuan UCP berhasil dikirim. Status awal: menunggu peninjauan admin.';
+});
 search.addEventListener('input',renderServers);filter.addEventListener('change',renderServers);document.getElementById('refreshServers').addEventListener('click',loadServers);loadServers();setInterval(()=>{loadServers();loadGlobalStats();},300000);</script>
 </body></html>
