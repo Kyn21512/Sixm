@@ -222,6 +222,7 @@ function renderServers(){
   const ipbox=document.createElement('div');ipbox.className='server-ip';
   const code=document.createElement('code');code.textContent=ip;ipbox.append(code);
   const copy=document.createElement('button');copy.className='mini-btn';copy.textContent='SALIN';copy.dataset.copy=ip;ipbox.append(copy);card.append(ipbox);
+  const connect=document.createElement('a');connect.className='mini-btn primary';connect.textContent='CONNECT TO SERVER ↗';connect.href='samp://'+ip;connect.title='Buka server di aplikasi SA-MP/open.mp jika tersedia';connect.setAttribute('aria-label','Connect ke '+(server.name||'server SA-MP'));card.append(connect);
   const actions=document.createElement('div');actions.className='server-actions';
   const detail=document.createElement('a');detail.className='mini-btn primary';detail.textContent='DETAIL SERVER ↗';
   const params=new URLSearchParams({name:server.name||'SA-MP Server',address:ip,gamemode:server.gamemode||'',language:server.language||'',players:String(server.players||0),maxPlayers:String(server.maxPlayers||0),online:String(online),website:server.website||'',discord:server.discord||'',passworded:String(!!server.passworded),community:String(!!server.community)});
