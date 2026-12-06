@@ -39,3 +39,12 @@ Commit file ke branch `main`. Jika GitHub Pages aktif, halaman admin ada di `/ad
 - Server yang disetujui dari dashboard tersimpan di tabel Supabase dan akan digabungkan ke daftar publik pada halaman utama setelah konfigurasi Supabase diisi pada kedua file.
 - Agar formulir pengajuan, tombol laporan, dan rating berfungsi, isi konfigurasi Supabase pada `index.html` juga, jalankan `supabase/reviews-migration.sql` jika database sebelumnya sudah dibuat; untuk instalasi baru, jalankan `supabase/schema.sql`, dan pastikan kebijakan RLS sudah aktif. Pengunjung tidak dapat menyetujui pengajuannya sendiri. Server komunitas ditandai TERDAFTAR; status pemain live hanya tersedia untuk data yang dipantau samp.directory.
 - Kebijakan RLS merupakan lapisan keamanan utama; menyembunyikan elemen UI bukan pengamanan.
+
+
+## 6. Aktifkan formulir pengajuan akun UCP
+Jalankan seluruh isi `supabase/ucp-applications-migration.sql` di **Supabase → SQL Editor → New query → Run**. Migrasi ini membuat tabel `ucp_applications` dengan RLS:
+- Pengunjung hanya boleh mengirim permohonan baru dengan status `pending`; pengunjung tidak dapat membaca atau mengubah data pengajuan.
+- Admin dengan `app_metadata.role = admin` dapat melihat, menyetujui, menolak, dan menghapus pengajuan dari `admin.html`.
+- Formulir meminta server tujuan, username, email, nama karakter, jenis kelamin karakter, dan cerita latar. Formulir tidak meminta password.
+
+**Penting:** fitur ini adalah penerimaan dan moderasi permohonan UCP di direktori. Menyetujui permohonan tidak otomatis membuat akun di dalam game atau UCP server tujuan. Otomatisasi tersebut baru bisa dibuat setelah pemilik tiap server menyediakan API/integrasi resmi dan menyetujui alur pengiriman data. Jangan meminta atau menyimpan password pemain.
