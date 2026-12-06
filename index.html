@@ -83,7 +83,7 @@ let servers=[];
 const grid=document.getElementById('serverGrid'),search=document.getElementById('serverSearch'),filter=document.getElementById('modeFilter'),apiStatus=document.getElementById('apiStatus');
 function esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 const SUPABASE_URL='https://hcahfuszxvtuqosjqar.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhjYWhmdXN6eHZ0dXFvc2pqcWFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MzI5ODcsImV4cCI6MjExMjEwODk4N30.58rfd2qxBMf93DgBgCj7EERk_PSg9D_HaJqxeRvbMEE';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_KXm6AZZYH5P95wtilymWJQ_QrfDfON2';
 const communityClient=SUPABASE_URL.startsWith('https://')&&!SUPABASE_PUBLISHABLE_KEY.startsWith('YOUR_')?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
 let publicReviews=[];
 async function loadCommunityServers(){if(!communityClient)return [];const {data,error}=await communityClient.from('community_servers').select('id,name,address,gamemode,language,website,discord,verified').eq('status','approved');if(error){console.warn('Community server list:',error.message);return [];}return (data||[]).map(s=>({...s,community:true}));}
