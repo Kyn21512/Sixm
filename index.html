@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131a">
+<meta name="description" content="Website resmi server GTA San Andreas Multiplayer. Bergabung, bermain roleplay, dan bangun cerita bersama komunitas.">
+<title>SIXM ROLEPLAY — GTA San Andreas Multiplayer</title>
+<style>
+:root{--bg:#0b0e13;--panel:#131923;--panel2:#192230;--line:#283343;--text:#f4f7fb;--muted:#a2adbd;--gold:#e6b85c;--gold2:#ffda8a;--green:#5bd49a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+.wrap{width:min(1140px,calc(100% - 40px));margin:auto}
+.top{background:#090c11;border-bottom:1px solid #202936;color:#cbd5e1;font-size:12px;letter-spacing:.13em;text-transform:uppercase}.top .wrap{display:flex;justify-content:space-between;gap:12px;padding:11px 0}
+header{position:sticky;top:0;z-index:10;background:#0b0e13eF;backdrop-filter:blur(14px);border-bottom:1px solid #202936}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.12em}.mark{width:42px;height:42px;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold2),#a8752c);color:#17130b;border-radius:11px;font-weight:1000;font-size:19px;box-shadow:0 8px 28px #e6b85c24}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em;margin-top:3px}.links{display:flex;gap:28px;color:#c3ccd8;font-size:13px;font-weight:700}.links a:hover{color:var(--gold2)}.navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:8px;background:var(--gold);color:#16130c;font-size:13px;font-weight:900;border:1px solid var(--gold);cursor:pointer;transition:.2s}.navbtn:hover,.btn:hover{background:var(--gold2);transform:translateY(-2px)}.btn.secondary{background:transparent;color:var(--text);border-color:#566171}.btn.secondary:hover{border-color:var(--gold);color:var(--gold2)}
+.hero{position:relative;min-height:650px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#090c11 0%,#090c11ed 39%,#090c1170 72%,#090c1199),linear-gradient(0deg,#0b0e13 0%,transparent 36%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85') center/cover}.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 48%,#d59a3b22,transparent 42%);pointer-events:none}.hero-content{position:relative;z-index:1;padding:90px 0;max-width:690px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}h1{font-size:clamp(44px,7vw,82px);line-height:.98;letter-spacing:-.055em;margin:22px 0 20px;text-transform:uppercase}h1 span{color:var(--gold2)}.hero p{max-width:570px;color:#c0c8d4;line-height:1.8;font-size:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:48px;color:#aab5c4;font-size:12px}.hero-meta strong{display:block;color:white;font-size:17px;margin-bottom:4px}
+section{padding:88px 0}.section-head{max-width:650px;margin-bottom:34px}.kicker{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.section-head h2{font-size:clamp(30px,4vw,45px);letter-spacing:-.04em;margin:12px 0}.section-head p{color:var(--muted);line-height:1.75;margin:0}
+.statusbar{margin-top:-1px;background:#111823;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.statusgrid{display:grid;grid-template-columns:repeat(3,1fr)}.status{padding:23px 26px;border-right:1px solid var(--line)}.status:last-child{border:0}.status label{display:block;color:#8794a6;text-transform:uppercase;letter-spacing:.13em;font-size:10px;font-weight:800;margin-bottom:9px}.status strong{font-size:17px}.status small{display:block;color:var(--muted);margin-top:5px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(145deg,#171f2b,#10151d);border:1px solid var(--line);border-radius:13px;padding:27px;min-height:220px;transition:.2s}.card:hover{transform:translateY(-5px);border-color:#9d793f}.icon{width:43px;height:43px;border-radius:10px;display:grid;place-items:center;background:#e6b85c18;color:var(--gold2);font-size:21px;margin-bottom:22px}.card h3{margin:0 0 10px;font-size:18px}.card p{margin:0;color:var(--muted);line-height:1.7;font-size:13px}
+.join{background:linear-gradient(120deg,#171f2b,#10151d);border:1px solid var(--line);border-radius:16px;padding:38px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px}.join h2{font-size:30px;margin:0 0 10px}.join p{margin:0;color:var(--muted);line-height:1.7}.ipbox{display:flex;align-items:center;gap:12px;padding:10px;background:#0a0e14;border:1px solid #344153;border-radius:10px}.ipbox code{font-size:14px;color:var(--gold2);padding:0 10px}.copy{border:0;background:var(--gold);color:#17130b;font-weight:900;border-radius:7px;padding:11px 14px;cursor:pointer}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.rule{display:flex;gap:15px;padding:18px;background:#111823;border:1px solid var(--line);border-radius:10px}.rule b{color:var(--gold);font-size:13px}.rule span{color:#c5ceda;font-size:13px;line-height:1.6}
+.faq{max-width:800px}.faq details{background:#111823;border:1px solid var(--line);border-radius:9px;margin:10px 0;padding:18px 20px}.faq summary{cursor:pointer;font-weight:800;font-size:14px}.faq p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:0}
+footer{border-top:1px solid var(--line);padding:30px 0;color:#8995a6;font-size:12px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.foot strong{color:#e8edf4}
+@media(max-width:760px){.links{display:none}.hero{min-height:590px}.hero-content{padding:75px 0}.statusgrid{grid-template-columns:1fr}.status{border-right:0;border-bottom:1px solid var(--line)}.cards{grid-template-columns:1fr}.join{grid-template-columns:1fr;padding:25px}.rules{grid-template-columns:1fr}.top .wrap{font-size:10px}.nav{height:68px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>GTA SAN ANDREAS MULTIPLAYER</span><span>COMMUNITY • ROLEPLAY • ADVENTURE</span></div></div>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="mark">S</span><span>SIXM<small>ROLEPLAY SERVER</small></span></a>
+<nav class="links"><a href="#tentang">TENTANG</a><a href="#fitur">FITUR</a><a href="#aturan">ATURAN</a><a href="#faq">FAQ</a></nav>
+<a class="navbtn" href="#gabung">GABUNG SERVER ↗</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="hero-content">
+<div class="eyebrow"><i class="dot"></i> YOUR STORY STARTS HERE</div>
+<h1>BUILD YOUR<br><span>OWN STORY.</span></h1>
+<p>Masuki dunia San Andreas, temukan teman baru, bangun karier, dan ciptakan cerita roleplay-mu sendiri bersama komunitas SIXM.</p>
+<div class="actions"><a class="btn" href="#gabung">MULAI BERMAIN ↗</a><a class="btn secondary" href="#tentang">JELAJAHI SERVER</a></div>
+<div class="hero-meta"><div><strong>SA-MP</strong>Platform multiplayer</div><div><strong>ROLEPLAY</strong>Open world experience</div><div><strong>COMMUNITY</strong>Play together</div></div>
+</div></div></section>
+<div class="statusbar"><div class="wrap statusgrid">
+<div class="status"><label>Status server</label><strong><span style="color:var(--gold)">●</span> Informasi segera tersedia</strong><small>Status live memerlukan koneksi API/server.</small></div>
+<div class="status"><label>Alamat server</label><strong>Belum dikonfigurasi</strong><small>Masukkan IP dan port server milikmu.</small></div>
+<div class="status"><label>Platform</label><strong>GTA San Andreas Multiplayer</strong><small>SA-MP compatible client</small></div>
+</div></div>
+<section id="tentang"><div class="wrap"><div class="section-head"><div class="kicker">WELCOME TO SIXM</div><h2>LEBIH DARI SEKADAR GAME.</h2><p>SIXM adalah konsep komunitas roleplay San Andreas. Jadilah warga, bangun usaha, bergabung dengan organisasi, dan buat perjalananmu sendiri.</p></div>
+<div class="cards"><article class="card"><div class="icon">⌂</div><h3>Dunia Open World</h3><p>Jelajahi kota, temukan lokasi menarik, dan buat aktivitas seru bersama pemain lain.</p></article><article class="card"><div class="icon">♙</div><h3>Roleplay Experience</h3><p>Bangun karakter, tentukan jalan cerita, dan berinteraksi dengan komunitas.</p></article><article class="card"><div class="icon">✦</div><h3>Komunitas Aktif</h3><p>Bertemu pemain baru, ikuti event komunitas, dan berkembang bersama.</p></article></div>
+</div></section>
+<section id="fitur" style="background:#0e131b"><div class="wrap"><div class="section-head"><div class="kicker">SERVER HIGHLIGHTS</div><h2>BUAT CERITAMU SENDIRI.</h2><p>Mulai dari warga biasa hingga membangun bisnis dan reputasi. Semua perjalanan dimulai dari satu langkah.</p></div>
+<div class="cards"><article class="card"><div class="icon">🚘</div><h3>Vehicle & Exploration</h3><p>Jelajahi jalanan San Andreas dan nikmati pengalaman berkendara.</p></article><article class="card"><div class="icon">⚖</div><h3>Jobs & Factions</h3><p>Temukan pekerjaan dan komunitas roleplay yang sesuai dengan karaktermu.</p></article><article class="card"><div class="icon">🏆</div><h3>Events & Activities</h3><p>Ikuti kegiatan komunitas dan ciptakan momen tak terlupakan.</p></article></div>
+</div></section>
+<section id="gabung"><div class="wrap"><div class="join"><div><div class="kicker">READY TO JOIN?</div><h2>SAATNYA MASUK KE SAN ANDREAS.</h2><p>Salin alamat server setelah admin mengatur IP dan port yang benar.</p></div><div class="ipbox"><code id="serverIp">IP_SERVER:PORT</code><button class="copy" onclick="copyIP()">SALIN IP</button></div></div></div></section>
+<section id="aturan" style="background:#0e131b"><div class="wrap"><div class="section-head"><div class="kicker">COMMUNITY GUIDELINES</div><h2>MAIN BARENG, HARGAI SESAMA.</h2><p>Aturan dasar untuk menjaga pengalaman bermain yang nyaman. Sesuaikan dengan peraturan resmi server.</p></div><div class="rules">
+<div class="rule"><b>01</b><span>Hormati semua pemain dan hindari tindakan yang mengganggu kenyamanan komunitas.</span></div><div class="rule"><b>02</b><span>Ikuti aturan roleplay dan ketentuan yang ditetapkan pengelola server.</span></div><div class="rule"><b>03</b><span>Jangan menggunakan cheat, exploit, atau program yang memberi keuntungan tidak adil.</span></div><div class="rule"><b>04</b><span>Jaga komunikasi tetap sopan di dalam game maupun komunitas.</span></div></div></div></section>
+<section id="faq"><div class="wrap"><div class="section-head"><div class="kicker">NEED HELP?</div><h2>FREQUENTLY ASKED QUESTIONS.</h2></div><div class="faq">
+<details><summary>Apa itu SIXM?</summary><p>SIXM adalah nama/brand server komunitas GTA San Andreas Multiplayer. Detail fitur server dapat ditambahkan sesuai konfigurasi aslinya.</p></details>
+<details><summary>Bagaimana cara bergabung?</summary><p>Siapkan GTA San Andreas dan client multiplayer yang sesuai, lalu masukkan IP dan port server yang sudah diumumkan admin.</p></details>
+<details><summary>Di mana saya mendapatkan IP server?</summary><p>IP server akan ditampilkan pada bagian Gabung Server setelah pengelola memberikan alamat server yang aktif.</p></details>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> <strong>SIXM ROLEPLAY</strong>. Community project.</span><span>GTA San Andreas Multiplayer • Unofficial community website</span></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+function copyIP(){const ip=document.getElementById('serverIp').textContent;if(ip==='IP_SERVER:PORT'){alert('IP server belum diatur. Ubah nilai serverIp di file index.html terlebih dahulu.');return;}navigator.clipboard.writeText(ip).then(()=>alert('IP server berhasil disalin!')).catch(()=>alert('Tidak dapat menyalin otomatis. Silakan salin IP secara manual.'));}
+</script>
+</body></html>
