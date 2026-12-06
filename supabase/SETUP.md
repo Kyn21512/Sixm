@@ -6,7 +6,7 @@ Dashboard admin sudah disiapkan pada `admin.html`. Backend menggunakan Supabase 
 Buat project di https://supabase.com/dashboard. Dari **Project Settings → API**, salin Project URL dan **publishable key** (atau anon key lama).
 
 ## 2. Buat tabel dan kebijakan keamanan
-Buka **SQL Editor**, lalu jalankan seluruh isi file `supabase/schema.sql`.
+Buka **SQL Editor**. Untuk instalasi baru, jalankan seluruh isi `supabase/schema.sql`. Jika project sudah memakai versi sebelumnya, jalankan isi `supabase/reviews-migration.sql` saja agar tabel ulasan ditambahkan tanpa mengulang kebijakan lama.
 
 Skema ini membuat:
 - `community_servers`: data server komunitas dengan status pending / approved / rejected.
@@ -37,5 +37,5 @@ Commit file ke branch `main`. Jika GitHub Pages aktif, halaman admin ada di `/ad
 - Dashboard admin tidak bisa dipakai sebelum project Supabase dibuat, SQL dijalankan, role admin diberikan, dan dua nilai konfigurasi diisi.
 - Tombol ekspor menghasilkan CSV yang dapat dibuka di Excel.
 - Server yang disetujui dari dashboard tersimpan di tabel Supabase dan akan digabungkan ke daftar publik pada halaman utama setelah konfigurasi Supabase diisi pada kedua file.
-- Agar formulir pengajuan, tombol laporan, dan rating berfungsi, isi konfigurasi Supabase pada `index.html` juga, jalankan ulang `supabase/schema.sql` (skrip menambahkan tabel ulasan), dan pastikan kebijakan RLS sudah aktif. Pengunjung tidak dapat menyetujui pengajuannya sendiri. Server komunitas ditandai TERDAFTAR; status pemain live hanya tersedia untuk data yang dipantau samp.directory.
+- Agar formulir pengajuan, tombol laporan, dan rating berfungsi, isi konfigurasi Supabase pada `index.html` juga, jalankan `supabase/reviews-migration.sql` jika database sebelumnya sudah dibuat; untuk instalasi baru, jalankan `supabase/schema.sql`, dan pastikan kebijakan RLS sudah aktif. Pengunjung tidak dapat menyetujui pengajuannya sendiri. Server komunitas ditandai TERDAFTAR; status pemain live hanya tersedia untuk data yang dipantau samp.directory.
 - Kebijakan RLS merupakan lapisan keamanan utama; menyembunyikan elemen UI bukan pengamanan.
