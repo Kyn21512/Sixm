@@ -106,6 +106,24 @@ footer{background:#070b11;border-color:#273447}
 .loader{display:inline-block;width:22px;height:22px;border:2px solid #526176;border-top-color:#e12b35;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:760px){.directory-hero{padding:64px 0 48px}.search-panel{grid-template-columns:1fr}.directory-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.server-grid{grid-template-columns:1fr}.directory-top{align-items:flex-start}.server-card{padding:19px}}
+ 
+/* Galeri visual SA-MP dan Indonesia */
+.visual-showcase{padding:64px 0 76px;background:linear-gradient(180deg,#0a111b,#0d1420);border-bottom:1px solid #26374a}
+.showcase-heading{margin-bottom:24px;max-width:650px}
+.showcase-heading h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.04em;margin:10px 0}
+.showcase-heading p{color:var(--muted);line-height:1.7;margin:0}
+.showcase-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.showcase-card{position:relative;margin:0;min-height:300px;overflow:hidden;border:1px solid #344358;border-radius:15px;background:#111b29;box-shadow:0 16px 38px #0005}
+.showcase-card img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover;transition:transform .55s ease}
+.showcase-card:hover img{transform:scale(1.045)}
+.showcase-card:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#05080de8)}
+.showcase-card figcaption{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;display:grid;gap:6px}
+.showcase-card figcaption strong{font-size:14px;letter-spacing:.13em;color:#fff}
+.showcase-card figcaption span{font-size:12px;color:#d0d8e3}
+.directory-hero{background:linear-gradient(90deg,#080d14ed 0%,#080d1485 55%,#080d1440 100%),linear-gradient(0deg,#080d14 0%,transparent 38%),url("https://storage.yandexcloud.net/playshard-static/screenshots/6685aeac006323bb7e302795/gta-samp-3.jpg") center 48%/cover}
+.directory-hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:url("https://static.wixstatic.com/media/ec1cf3_b867981420564e959b056fb7d24453b5~mv2.png/v1/fill/w_980,h_535,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/image-gen%20%289%29%20%281%29.png") right center/auto 100% no-repeat;opacity:.24;mix-blend-mode:screen}
+@media(max-width:760px){.visual-showcase{padding:48px 0}.showcase-grid{grid-template-columns:1fr}.showcase-card,.showcase-card img{min-height:235px}.directory-hero{background-position:center;background-size:cover}}
+
 </style>
 </head>
 <body>
@@ -123,6 +141,15 @@ footer{background:#070b11;border-color:#273447}
 <div class="search-panel"><input id="serverSearch" type="search" placeholder="Cari nama server, mode, atau IP..." aria-label="Cari server"><select id="modeFilter" aria-label="Filter mode"><option value="all">Semua mode permainan</option><option value="roleplay">Roleplay</option><option value="freeroam">Freeroam / Stunt</option><option value="dm">Deathmatch / FFA</option></select></div>
 <div class="directory-stats"><div class="dstat"><strong id="globalServerCount">—</strong><span>Server online global</span></div><div class="dstat"><strong id="globalPlayerCount">—</strong><span>Pemain online</span></div><div class="dstat"><strong id="serverCount">Memuat…</strong><span>Server tampil</span></div></div><div class="stats-updated" id="statsUpdated">Menghubungkan statistik jaringan…</div>
 </div></section>
+<section class="visual-showcase" aria-label="Galeri SA-MP dan Indonesia">
+ <div class="wrap">
+  <div class="showcase-heading"><div class="kicker">DUNIA GAME • RASA NUSANTARA</div><h2>RASAKAN SUASANA SA-MP INDONESIA.</h2><p>Cuplikan dunia multiplayer dan pemandangan khas Indonesia dalam satu tempat.</p></div>
+  <div class="showcase-grid">
+   <figure class="showcase-card game"><img src="https://storage.yandexcloud.net/playshard-static/screenshots/6685aeac006323bb7e302795/gta-samp-3.jpg" alt="Cuplikan gameplay GTA San Andreas Multiplayer dengan pemain dan kendaraan" loading="lazy"><figcaption><strong>GTA SAN ANDREAS MULTIPLAYER</strong><span>Temukan keseruan bermain bersama komunitas</span></figcaption></figure>
+   <figure class="showcase-card indonesia"><img src="https://static.wixstatic.com/media/ec1cf3_b867981420564e959b056fb7d24453b5~mv2.png/v1/fill/w_980,h_535,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/image-gen%20%289%29%20%281%29.png" alt="Bendera Merah Putih berkibar di atas cakrawala kota Jakarta" loading="lazy"><figcaption><strong>NUANSA INDONESIA</strong><span>Merah Putih, Jakarta, dan semangat Nusantara</span></figcaption></figure>
+  </div>
+ </div>
+</section>
 <section class="directory" id="daftar"><div class="wrap">
 <div class="directory-top"><div><div class="kicker">JARINGAN SERVER</div><h2>JELAJAHI SEMUA SERVER TERINDEKS</h2><p>Data server SA-MP dan open.mp dari direktori publik, ditambah server komunitas yang telah disetujui.</p></div><span class="tag" id="apiStatus">MENGHUBUNGKAN API…</span></div>
 <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="mini-btn" id="refreshServers">↻ PERBARUI DATA</button></div><div class="server-grid" id="serverGrid"><div class="empty">Sedang mengambil data server…</div></div>
