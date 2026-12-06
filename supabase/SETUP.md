@@ -11,6 +11,8 @@ Buka **SQL Editor**, lalu jalankan seluruh isi file `supabase/schema.sql`.
 Skema ini membuat:
 - `community_servers`: data server komunitas dengan status pending / approved / rejected.
 - `server_reports`: laporan dari pengunjung.
+- Formulir **Daftarkan Server** di halaman utama: pengunjung mengirim nama, IP:port, mode, website, dan Discord; semua pengajuan masuk sebagai `pending` dan tidak tampil sebelum disetujui admin.
+- Tombol **Laporkan** pada setiap kartu server: pengunjung dapat mengirim alasan dan detail laporan; laporan muncul di panel Laporan Komunitas pada dashboard admin.
 - RLS: publik hanya dapat membaca server yang disetujui; pengajuan publik selalu pending dan tidak terverifikasi; hanya admin dapat melihat semua pengajuan dan memoderasi laporan.
 
 ## 3. Buat akun admin
@@ -34,5 +36,6 @@ Commit file ke branch `main`. Jika GitHub Pages aktif, halaman admin ada di `/ad
 ## Catatan
 - Dashboard admin tidak bisa dipakai sebelum project Supabase dibuat, SQL dijalankan, role admin diberikan, dan dua nilai konfigurasi diisi.
 - Tombol ekspor menghasilkan CSV yang dapat dibuka di Excel.
-- Server yang disetujui dari dashboard tersimpan di tabel Supabase dan akan digabungkan ke daftar publik pada halaman utama setelah konfigurasi Supabase diisi pada kedua file. Server komunitas ditandai TERDAFTAR; status pemain live hanya tersedia untuk data yang dipantau samp.directory.
+- Server yang disetujui dari dashboard tersimpan di tabel Supabase dan akan digabungkan ke daftar publik pada halaman utama setelah konfigurasi Supabase diisi pada kedua file.
+- Agar formulir pengajuan dan tombol laporan berfungsi, isi konfigurasi Supabase pada `index.html` juga, jalankan `supabase/schema.sql`, dan pastikan kebijakan RLS sudah aktif. Pengunjung tidak dapat menyetujui pengajuannya sendiri. Server komunitas ditandai TERDAFTAR; status pemain live hanya tersedia untuk data yang dipantau samp.directory.
 - Kebijakan RLS merupakan lapisan keamanan utama; menyembunyikan elemen UI bukan pengamanan.
