@@ -31,6 +31,34 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#8995a6;font-size:1
 
 .community-form{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:20px}.community-form label{display:grid;gap:7px;color:#cbd5e1;font-size:12px;font-weight:800}.community-form input,.community-form select,.community-form textarea{width:100%;padding:13px;background:#090d13;border:1px solid #354254;color:white;border-radius:8px;font:inherit}.community-form .wide{grid-column:1/-1}.form-status{min-height:20px;color:var(--gold2);font-size:12px;margin-top:12px}.report-btn{border:1px solid #71363e;color:#ffc0c0;background:#27171b}.report-btn:hover{background:#3b1c20}.review-btn{border:1px solid #8c6a35;color:#f5d18a;background:#2a2114}.rating-line{color:#f5d18a;font-size:12px;font-weight:800;margin:8px 0}
 @media(max-width:760px){.community-form{grid-template-columns:1fr}.community-form .wide{grid-column:auto}}
+
+/* Nuansa Nusantara: merah-putih, motif geometris, dan kontras yang lebih jelas */
+:root{--bg:#090d14;--panel:#121a26;--panel2:#1a2635;--line:#2d3b4d;--text:#f8fafc;--muted:#aab6c6;--gold:#e9b85d;--gold2:#ffd98a;--green:#55d6a0;--merah:#d92735}
+body{background:radial-gradient(ellipse at 12% 8%,#8f1b2720,transparent 32%),var(--bg)}
+.top{background:linear-gradient(90deg,#a91625,#d92735 48%,#8d1420);border:0;color:#fff}
+header{background:#0a0e15ed;border-bottom:1px solid #d9273544}
+.mark{background:linear-gradient(145deg,#fff 0 48%,#d92735 49% 100%);color:#8c1722;border-radius:50%;box-shadow:0 8px 26px #d9273530}
+.navbtn,.btn{background:var(--merah);border-color:var(--merah);color:#fff}
+.navbtn:hover,.btn:hover{background:#f04450;border-color:#f04450;color:#fff}
+.hero,.directory-hero{background:radial-gradient(ellipse at 82% 20%,#d9273529,transparent 35%),radial-gradient(ellipse at 12% 90%,#e9b85d16,transparent 38%),linear-gradient(135deg,#101a28,#080d14 62%,#241018);position:relative}
+.directory-hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#ffd98a 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent,#000)}
+.directory-hero>.wrap{position:relative;z-index:1}
+.eyebrow,.kicker{color:#ff737b}
+h1 span{color:#ff737b}
+.dot{background:#fff;box-shadow:0 0 12px #fff}
+.dstat strong{color:#ff858d}
+.tag{color:#ffd2d5;background:#d927351c;border-color:#d9273566}
+.server-card,.card,.submit-box{background:linear-gradient(145deg,#172333,#101722);border-color:#344358}
+.server-card:hover,.card:hover{border-color:#d9273577}
+.mini-btn.primary{background:var(--merah);border-color:var(--merah);color:white}
+.mini-btn.primary:hover{background:#f04450}
+.review-btn{border-color:#8c6a35;color:#ffd98a}
+section[id="kategori"],section[id="laporkan"],section[id="panduan"]{background:#0d1420!important}
+.notice{background:#29171d;border-color:#8d2934;color:#f5d5d8}
+.search-panel input:focus,.search-panel select:focus,.community-form input:focus{border-color:#ed4b57;box-shadow:0 0 0 3px #d9273522}
+.server-actions{flex-wrap:wrap}
+.server-actions .mini-btn{flex:0 0 auto}
+@media(max-width:760px){.server-actions .mini-btn{flex:1 1 42%}.directory-stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -42,16 +70,16 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#8995a6;font-size:1
 </div></header>
 <main>
 <section class="directory-hero"><div class="wrap">
-<div class="eyebrow"><i class="dot"></i> INDONESIAN SA-MP COMMUNITY HUB</div>
-<h1>TEMUKAN SERVER<br><span>SA-MP FAVORITMU.</span></h1>
-<p>Satu tempat untuk menjelajahi server GTA San Andreas Multiplayer di Indonesia. Cari roleplay, freeroam, deathmatch, stunt, dan komunitas lainnya — lalu gabung langsung dari game.</p>
+<div class="eyebrow"><i class="dot"></i> KOMUNITAS SA-MP • NUSANTARA</div>
+<h1>JELAJAHI DUNIA<br><span>SA-MP INDONESIA.</span></h1>
+<p>Gerbang komunitas GTA San Andreas Multiplayer bernuansa Nusantara. Temukan server roleplay, freeroam, deathmatch, dan komunitas lokal, lalu bergabung langsung dari game.</p>
 <div class="search-panel"><input id="serverSearch" type="search" placeholder="Cari nama server, mode, atau IP..." aria-label="Cari server"><select id="modeFilter" aria-label="Filter mode"><option value="all">Semua mode permainan</option><option value="roleplay">Roleplay</option><option value="freeroam">Freeroam / Stunt</option><option value="dm">Deathmatch / FFA</option></select></div>
 <div class="directory-stats"><div class="dstat"><strong id="serverCount">Memuat…</strong><span>Server terdata</span></div><div class="dstat"><strong>Server global</strong><span>SA-MP / open.mp</span></div><div class="dstat"><strong>SA-MP / OMP</strong><span>Dukungan server</span></div></div>
 </div></section>
 <section class="directory" id="daftar"><div class="wrap">
-<div class="directory-top"><div><div class="kicker">SERVER EXPLORER</div><h2>DAFTAR SERVER INDONESIA</h2><p>Gunakan pencarian dan filter untuk menemukan dunia bermainmu.</p></div><span class="tag" id="apiStatus">MENGHUBUNGKAN API…</span></div>
+<div class="directory-top"><div><div class="kicker">SERVER EXPLORER</div><h2>JELAJAHI SERVER SA-MP</h2><p>Temukan server berdasarkan nama, alamat, mode permainan, dan status pemain.</p></div><span class="tag" id="apiStatus">MENGHUBUNGKAN API…</span></div>
 <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="mini-btn" id="refreshServers">↻ PERBARUI DATA</button></div><div class="server-grid" id="serverGrid"><div class="empty">Sedang mengambil data server…</div></div>
-<div class="notice"><strong>Sumber dan cakupan:</strong> Data server, status online, dan jumlah pemain diambil dari API publik <a href="https://samp.directory/developers" target="_blank" rel="noopener" style="text-decoration:underline">samp.directory</a>. Filter Bahasa Indonesia dipakai untuk menemukan server yang mengiklankan bahasa Indonesia. Ini tidak menjamin lokasi fisik host berada di Indonesia dan tidak mencakup server yang tidak terindeks atau menyembunyikan query. Data diperbarui mengikuti jadwal pemeriksaan penyedia API.</div>
+<div class="notice"><strong>Sumber data:</strong> Daftar server, status online, dan jumlah pemain diambil dari API publik <a href="https://samp.directory/developers" target="_blank" rel="noopener" style="text-decoration:underline">samp.directory</a>. Filter Bahasa Indonesia dipakai untuk menemukan server yang mengiklankan bahasa Indonesia. Ini tidak menjamin lokasi fisik host berada di Indonesia dan tidak mencakup server yang tidak terindeks atau menyembunyikan query. Data diperbarui mengikuti jadwal pemeriksaan penyedia API.</div>
 </div></section>
 <section id="kategori" style="background:#0e131b"><div class="wrap"><div class="section-head"><div class="kicker">PILIH GAYA BERMAIN</div><h2>ADA DUNIA UNTUK SEMUA PEMAIN.</h2><p>Temukan komunitas sesuai gaya bermain GTA San Andreas Multiplayer favoritmu.</p></div><div class="cards">
 <article class="card"><div class="icon">♙</div><h3>Roleplay</h3><p>Bangun karakter, bekerja, berbisnis, dan jalani kehidupan virtual bersama pemain lain.</p></article>
