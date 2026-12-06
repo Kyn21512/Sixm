@@ -34,5 +34,5 @@ Commit file ke branch `main`. Jika GitHub Pages aktif, halaman admin ada di `/ad
 ## Catatan
 - Dashboard admin tidak bisa dipakai sebelum project Supabase dibuat, SQL dijalankan, role admin diberikan, dan dua nilai konfigurasi diisi.
 - Tombol ekspor menghasilkan CSV yang dapat dibuka di Excel.
-- Server yang disetujui dari dashboard saat ini tersimpan di tabel Supabase. Integrasi daftar publik agar menggabungkan server komunitas dengan data samp.directory dapat ditambahkan setelah konfigurasi project tersedia.
+- Server yang disetujui dari dashboard tersimpan di tabel Supabase dan akan digabungkan ke daftar publik pada halaman utama setelah konfigurasi Supabase diisi pada kedua file. Server komunitas ditandai TERDAFTAR; status pemain live hanya tersedia untuk data yang dipantau samp.directory.
 - Kebijakan RLS merupakan lapisan keamanan utama; menyembunyikan elemen UI bukan pengamanan.
