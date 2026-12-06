@@ -1,0 +1,38 @@
+# Setup Admin Dashboard — SAMP Indonesia
+
+Dashboard admin sudah disiapkan pada `admin.html`. Backend menggunakan Supabase Auth + PostgreSQL Row Level Security (RLS).
+
+## 1. Buat project Supabase
+Buat project di https://supabase.com/dashboard. Dari **Project Settings → API**, salin Project URL dan **publishable key** (atau anon key lama).
+
+## 2. Buat tabel dan kebijakan keamanan
+Buka **SQL Editor**, lalu jalankan seluruh isi file `supabase/schema.sql`.
+
+Skema ini membuat:
+- `community_servers`: data server komunitas dengan status pending / approved / rejected.
+- `server_reports`: laporan dari pengunjung.
+- RLS: publik hanya dapat membaca server yang disetujui; pengajuan publik selalu pending dan tidak terverifikasi; hanya admin dapat melihat semua pengajuan dan memoderasi laporan.
+
+## 3. Buat akun admin
+Buat akun melalui **Authentication → Users**. Setelah akun dibuat, berikan role admin pada `app_metadata` melalui mekanisme tepercaya (misalnya Supabase Dashboard / server-side Admin API), dengan nilai:
+```json
+{"role":"admin"}
+```
+Jangan menaruh role admin di `user_metadata`, karena metadata tersebut dapat diubah oleh pemilik akun. Setelah mengubah app_metadata, admin perlu keluar lalu masuk kembali agar JWT diperbarui.
+
+## 4. Hubungkan dashboard
+Buka `admin.html`, cari dua konstanta ini di bagian script, lalu isi:
+```js
+const SUPABASE_URL='https://PROJECT-REF.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_...';
+```
+Hanya gunakan publishable/anon key pada browser. **Jangan pernah** menggunakan `sb_secret_...` atau `service_role` key di halaman publik.
+
+## 5. Publikasikan
+Commit file ke branch `main`. Jika GitHub Pages aktif, halaman admin ada di `/admin.html`.
+
+## Catatan
+- Dashboard admin tidak bisa dipakai sebelum project Supabase dibuat, SQL dijalankan, role admin diberikan, dan dua nilai konfigurasi diisi.
+- Tombol ekspor menghasilkan CSV yang dapat dibuka di Excel.
+- Server yang disetujui dari dashboard saat ini tersimpan di tabel Supabase. Integrasi daftar publik agar menggabungkan server komunitas dengan data samp.directory dapat ditambahkan setelah konfigurasi project tersedia.
+- Kebijakan RLS merupakan lapisan keamanan utama; menyembunyikan elemen UI bukan pengamanan.
