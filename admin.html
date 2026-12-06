@@ -10,7 +10,7 @@
 <body>
 <div class="top"><div class="wrap"><a href="index.html" class="brand">SAMP INDONESIA<small>ADMIN CONTROL PANEL</small></a><a href="index.html">← Kembali ke direktori</a></div></div>
 <main class="wrap"><section class="hero"><div class="eyebrow">PRIVATE ADMIN AREA</div><h1>Dashboard Pengelola</h1><p>Kelola server komunitas, moderasi pengajuan, dan tinjau laporan. Akses hanya diberikan kepada akun yang memiliki role admin di Supabase.</p></section>
-<div class="notice">Konfigurasi awal diperlukan. Isi URL project dan publishable key Supabase di bagian konfigurasi script. Jangan pernah memasukkan secret/service_role key ke halaman ini. Hak akses admin diperiksa melalui <code>app_metadata.role = admin</code> dan kebijakan RLS database.</div>
+<div class="notice">Koneksi Supabase sudah dikonfigurasi. Masuk menggunakan akun admin yang memiliki <code>app_metadata.role = admin</code>. Jangan pernah memasukkan secret/service_role key ke halaman ini.</div>
 <section id="loginPanel" class="panel login"><h2>Masuk Admin</h2><p class="muted">Gunakan akun admin yang sudah dibuat di Supabase Authentication.</p><form id="loginForm"><div class="field"><label for="email">EMAIL ADMIN</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">PASSWORD</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn" type="submit">MASUK DASHBOARD</button></form><div class="status" id="loginStatus" role="status"></div></section>
 <section id="dashboard" class="hidden">
 <div class="toolbar"><div><h2 style="margin:0">Ringkasan Moderasi</h2><span class="muted" id="adminEmail"></span></div><button class="btn ghost" id="logoutBtn">Keluar</button></div>
